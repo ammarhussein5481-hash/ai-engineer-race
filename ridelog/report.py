@@ -15,6 +15,8 @@ def main(path: str) -> None:
         speed = speed_kmh(ride.km, ride.minutes)
         pace = pace_min_per_km(ride.km, ride.minutes)
         climb_K= climb_per_km(ride.elevation_m, ride.km)
+        if ride.km > 90:
+            logger.warning("Long ride on %s: %.1f km", ride.day, ride.km)
         logger.debug("Ride on %s: %.1f km/h", ride.day, speed)
         print(ride.day, ride.km, "km", round(speed, 1), "km/h", ride_label(speed), round(pace, 1), "min/km", round(climb_K, 1), "m/km")
 
