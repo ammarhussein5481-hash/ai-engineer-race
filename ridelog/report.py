@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ridelog.errors import RideLogError
 from ridelog.loader import load_rides
-from ridelog.stats import pace_min_per_km, ride_label, speed_kmh
+from ridelog.stats import climb_per_km, pace_min_per_km, ride_label, speed_kmh
 
 logger = logging.getLogger(__name__)
 
@@ -14,8 +14,9 @@ def main(path: str) -> None:
     for ride in rides:
         speed = speed_kmh(ride.km, ride.minutes)
         pace = pace_min_per_km(ride.km, ride.minutes)
+        climb_K= climb_per_km(ride.elevation_m, ride.km)
         logger.debug("Ride on %s: %.1f km/h", ride.day, speed)
-        print(ride.day, ride.km, "km", round(speed, 1), "km/h", ride_label(speed), round(pace, 1), "min/km")
+        print(ride.day, ride.km, "km", round(speed, 1), "km/h", ride_label(speed), round(pace, 1), "min/km", round(climb_K, 1), "m/km")
 
 
 if __name__ == "__main__":
