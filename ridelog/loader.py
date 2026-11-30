@@ -1,10 +1,13 @@
 import csv
+import logging
 from pathlib import Path
 
 from pydantic import ValidationError
 
 from ridelog.errors import RideLogError
 from ridelog.models import Ride
+
+logger = logging.getLogger(__name__)
 
 
 def load_rides(path: Path) -> list[Ride]:
@@ -20,4 +23,5 @@ def load_rides(path: Path) -> list[Ride]:
                 raise RideLogError(
                     f"{path} line {line_number}: {problem['loc'][0]}: {problem['msg']}"
                 ) from err
+    logger.info("Loaded %d rides from %s", len(rides), path)
     return rides
