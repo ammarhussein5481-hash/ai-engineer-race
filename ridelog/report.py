@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+from ridelog.errors import RideLogError
 from ridelog.loader import load_rides
 from ridelog.stats import speed_kmh
 
@@ -13,4 +14,8 @@ def main(path: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    try:
+        main(sys.argv[1])
+    except RideLogError as err:
+        print(f"Error: {err}")
+        sys.exit(1)
