@@ -1,0 +1,62 @@
+[
+  {
+    "day": "2026-11-01",
+    "km": 42.5,
+    "minutes": 95.0,
+    "elevation_m": 310
+  },
+  {
+    "day": "2026-11-03",
+    "km": 25.0,
+    "minutes": 62.0,
+    "elevation_m": 120
+  },
+  {
+    "day": "2026-11-05",
+    "km": 61.2,
+    "minutes": 150.0,
+    "elevation_m": 540
+  },
+  {
+    "day": "2026-11-07",
+    "km": 18.4,
+    "minutes": 55.0,
+    "elevation_m": 60
+  },
+  {
+    "day": "2026-11-08",
+    "km": 80.0,
+    "minutes": 205.0,
+    "elevation_m": 900
+  },
+  {
+    "day": "2026-11-10",
+    "km": 30.5,
+    "minutes": 62.0,
+    "elevation_m": 150
+  },
+  {
+    "day": "2026-11-12",
+    "km": 45.0,
+    "minutes": 98.0,
+    "elevation_m": 280
+  },
+  {
+    "day": "2026-11-14",
+    "km": 22.0,
+    "minutes": 65.0,
+    "elevation_m": 90
+  },
+  {
+    "day": "2026-11-15",
+    "km": 100.3,
+    "minutes": 260.0,
+    "elevation_m": 1150
+  },
+  {
+    "day": "2026-11-17",
+    "km": 35.7,
+    "minutes": 82.0,
+    "elevation_m": 200
+  }
+]
