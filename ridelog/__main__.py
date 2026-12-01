@@ -55,6 +55,25 @@ def export(path: Path, out: Path) -> None:
     save_rides(out, rides)
     typer.echo(f"Saved {len(rides)} rides to {out}")
 
+@app.command()
+def summary(path: Path) -> None:
+    """Print a summary of the rides in PATH."""
+    try:
+        rides = load_rides(path)
+    except RideLogError as err:
+        typer.echo(f"Error: {err}")
+        raise typer.Exit(1) from err
+    if not rides:
+        typer.echo("No rides found.")
+        return
+    number_of_rides = len(rides)
+    total_distance = total_km(rides)
+    average_speed_value = average_speed(rides)
+    longest_ride = max(rides, key=lambda r: r.km)
+    typer.echo(f"Number of rides: {number_of_rides}")
+    typer.echo(f"Longest ride: {longest_ride.km} km on {longest_ride.day}")
+    typer.echo(f"Total distance: {round(total_distance, 1)} km")
+    typer.echo(f"Average speed: {round(average_speed_value, 1)} km/h")
 
 if __name__ == "__main__":
     logging.basicConfig(
