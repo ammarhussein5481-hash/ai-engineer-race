@@ -5,8 +5,16 @@ import typer
 
 from ridelog.errors import RideLogError
 from ridelog.loader import load_rides, save_rides
-from ridelog.stats import ride_label, speed_kmh
+from ridelog.stats import (
+    average_speed,
+    climb_per_km,
+    pace_min_per_km,
+    ride_label,
+    speed_kmh,
+    total_km,
+)
 
+logger = logging.getLogger(__name__)
 app = typer.Typer(help="Summarise a log of bike rides.")
 
 
@@ -21,9 +29,19 @@ def report(path: Path, min_km: float = 0.0) -> None:
     for ride in rides:
         if ride.km < min_km:
             continue
+        if ride.km > 90:
+            logger.warning("Long ride on %s: %s km", ride.day, ride.km)
+        speed = speed_kmh(ride.km, ride.minutes)
         speed = speed_kmh(ride.km, ride.minutes)
         label = ride_label(speed)
-        typer.echo(f"{ride.day} {ride.km} km {round(speed, 1)} km/h {label}")
+        pace = pace_min_per_km(ride.km, ride.minutes)
+        climb = climb_per_km( ride.elevation_m,ride.km)
+        total_distance = total_km(rides)
+        average_speed_value = average_speed(rides)  
+        typer.echo(f"{ride.day} {ride.km} km {round(speed, 1)} km/h {label} {round(pace, 1)} min/km {round(climb, 1)} m/km")
+    typer.echo(f"Total distance: {round(total_distance, 1)} km")
+    typer.echo(f"Average speed: {round(average_speed_value, 1)} km/h")
+
 
 
 @app.command()
