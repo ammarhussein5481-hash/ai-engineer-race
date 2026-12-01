@@ -7,13 +7,13 @@ URL = "https://api.open-meteo.com/v1/forecast"
 class Weather(BaseModel):
     temperature_2m: float
     wind_speed_10m: float
-
+    relative_humidity_2m: float
 
 def fetch_weather(latitude: float, longitude: float) -> Weather:
     params: dict[str, str | float] = {
         "latitude": latitude,
         "longitude": longitude,
-        "current": "temperature_2m,wind_speed_10m",
+        "current": "temperature_2m,wind_speed_10m,relative_humidity_2m",
     }
     response = httpx.get(URL, params=params, timeout=10)
     response.raise_for_status()
@@ -22,7 +22,7 @@ def fetch_weather(latitude: float, longitude: float) -> Weather:
 
 def main() -> None:
     weather = fetch_weather(24.71, 46.68)
-    print(f"Riyadh now: {weather.temperature_2m} C, wind {weather.wind_speed_10m} km/h")
+    print(f"Riyadh now: {weather.temperature_2m} C, wind {weather.wind_speed_10m} km/h, humidity {weather.relative_humidity_2m}%")
 
 
 if __name__ == "__main__":
