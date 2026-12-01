@@ -1,3 +1,6 @@
+from ridelog.models import Ride
+
+
 def speed_kmh(km: float, minutes: float) -> float:
     return km / (minutes / 60)
 
@@ -14,3 +17,10 @@ def ride_label(speed: float) -> str:
         return "steady"
     return "hard"
 
+def total_km(rides: list[Ride]) -> float:
+    return sum(ride.km for ride in rides)
+
+
+def average_speed(rides: list[Ride]) -> float:
+    total = sum(speed_kmh(ride.km, ride.minutes) for ride in rides)
+    return total / len(rides) if rides else 0

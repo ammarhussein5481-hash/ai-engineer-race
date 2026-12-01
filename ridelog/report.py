@@ -4,7 +4,14 @@ from pathlib import Path
 
 from ridelog.errors import RideLogError
 from ridelog.loader import load_rides
-from ridelog.stats import climb_per_km, pace_min_per_km, ride_label, speed_kmh
+from ridelog.stats import (
+    average_speed,
+    climb_per_km,
+    pace_min_per_km,
+    ride_label,
+    speed_kmh,
+    total_km,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +26,9 @@ def main(path: str) -> None:
             logger.warning("Long ride on %s: %.1f km", ride.day, ride.km)
         logger.debug("Ride on %s: %.1f km/h", ride.day, speed)
         print(ride.day, ride.km, "km", round(speed, 1), "km/h", ride_label(speed), round(pace, 1), "min/km", round(climb_K, 1), "m/km")
+    print("Total distance:", round(total_km(rides), 1), "km")
+    print("Average speed:", round(average_speed(rides), 1), "km/h")
+   
 
 
 if __name__ == "__main__":
