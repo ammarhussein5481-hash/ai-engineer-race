@@ -1,8 +1,19 @@
 import asyncio
+import logging
+import sys
 import time
 
 import httpx
 from pydantic import BaseModel
+from tenacity import (
+    before_sleep_log,
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_exponential,
+)
+
+logger = logging.getLogger(__name__)
 
 URL = "https://api.open-meteo.com/v1/forecast"
 CITIES = {
@@ -19,6 +30,21 @@ CITIES = {
 }
 
 
+def worth_retrying(err: BaseException) -> bool:
+    if isinstance(err, httpx.TransportError):
+        return True
+    return isinstance(err, httpx.HTTPStatusError) and err.response.status_code == 429
+
+
+retry_network = retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(max=10),
+    retry=retry_if_exception(worth_retrying),
+    before_sleep=before_sleep_log(logger, logging.WARNING),
+    reraise=True,
+)
+
+
 class Weather(BaseModel):
     temperature_2m: float
     wind_speed_10m: float
@@ -32,12 +58,14 @@ def query(latitude: float, longitude: float) -> dict[str, str | float]:
     }
 
 
+@retry_network
 def fetch_weather(client: httpx.Client, latitude: float, longitude: float) -> Weather:
     response = client.get(URL, params=query(latitude, longitude))
     response.raise_for_status()
     return Weather.model_validate(response.json()["current"])
 
 
+@retry_network
 async def fetch_weather_async(
     client: httpx.AsyncClient, latitude: float, longitude: float
 ) -> Weather:
@@ -72,4 +100,13 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    try:
+        main()
+    except httpx.HTTPError as err:
+        logger.error("Could not get the weather: %s", err)
+        sys.exit(1)
