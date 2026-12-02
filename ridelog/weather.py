@@ -15,7 +15,7 @@ from tenacity import (
 
 logger = logging.getLogger(__name__)
 
-URL = "https://api.open-meteo.com/v1/forecast"
+URL = "https://api.open-meteoo.com/v1/forecast"
 CITIES = {
     "Riyadh": (24.71, 46.68),
     "Jeddah": (21.49, 39.19),
@@ -37,7 +37,7 @@ def worth_retrying(err: BaseException) -> bool:
 
 
 retry_network = retry(
-    stop=stop_after_attempt(3),
+    stop=stop_after_attempt(5),
     wait=wait_exponential(max=10),
     retry=retry_if_exception(worth_retrying),
     before_sleep=before_sleep_log(logger, logging.WARNING),
