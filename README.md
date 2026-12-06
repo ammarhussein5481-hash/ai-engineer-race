@@ -1,4 +1,5 @@
 # ai-engineer-race
+[![CI](https://github.com/ammarhussein5481-hash/ai-engineer-race/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ammarhussein5481-hash/ai-engineer-race/actions/workflows/ci.yml)
 
 My 18-week program to become an AI engineer, one hour a day.
 Each week ends with something shipped: typed Python, LLM API work,
