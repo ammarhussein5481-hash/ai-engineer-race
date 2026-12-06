@@ -3,3 +3,4 @@
 .env
 data/big.csv
 data/big.csv
+*.swp
