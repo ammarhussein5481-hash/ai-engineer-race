@@ -1,3 +1,5 @@
 *.mp4
 *.[mM][pP]4
 .env
+data/big.csv
+data/big.csv
