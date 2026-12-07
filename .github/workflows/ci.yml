@@ -12,5 +12,5 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0
       - run: uv sync
       - run: uv run ruff check .
-      - run: uv run mypy ridelog/ tests/
+      - run: uv run mypy ridelog/ llm/ tests/
       - run: uv run pytest -q
