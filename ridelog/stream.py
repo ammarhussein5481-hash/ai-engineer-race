@@ -13,10 +13,12 @@ def iter_rides(path: Path) -> Iterator[Ride]:
         for row in csv.DictReader(f):
             yield Ride.model_validate(row)
 
+
 def iter_long_rides(path: Path, min_km: float) -> Iterator[Ride]:
     for ride in iter_rides(path):
         if ride.km > min_km:
             yield ride
+
 
 def peak_mb() -> float:
     return tracemalloc.get_traced_memory()[1] / 1_000_000

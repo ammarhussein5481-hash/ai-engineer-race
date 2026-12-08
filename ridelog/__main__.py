@@ -35,13 +35,14 @@ def report(path: Path, min_km: float = 0.0) -> None:
         speed = speed_kmh(ride.km, ride.minutes)
         label = ride_label(speed)
         pace = pace_min_per_km(ride.km, ride.minutes)
-        climb = climb_per_km( ride.elevation_m,ride.km)
+        climb = climb_per_km(ride.elevation_m, ride.km)
         total_distance = total_km(rides)
-        average_speed_value = average_speed(rides)  
-        typer.echo(f"{ride.day} {ride.km} km {round(speed, 1)} km/h {label} {round(pace, 1)} min/km {round(climb, 1)} m/km")
+        average_speed_value = average_speed(rides)
+        typer.echo(
+            f"{ride.day} {ride.km} km {round(speed, 1)} km/h {label} {round(pace, 1)} min/km {round(climb, 1)} m/km"
+        )
     typer.echo(f"Total distance: {round(total_distance, 1)} km")
     typer.echo(f"Average speed: {round(average_speed_value, 1)} km/h")
-
 
 
 @app.command()
@@ -54,6 +55,7 @@ def export(path: Path, out: Path) -> None:
         raise typer.Exit(1) from err
     save_rides(out, rides)
     typer.echo(f"Saved {len(rides)} rides to {out}")
+
 
 @app.command()
 def summary(path: Path) -> None:
@@ -74,6 +76,7 @@ def summary(path: Path) -> None:
     typer.echo(f"Longest ride: {longest_ride.km} km on {longest_ride.day}")
     typer.echo(f"Total distance: {round(total_distance, 1)} km")
     typer.echo(f"Average speed: {round(average_speed_value, 1)} km/h")
+
 
 if __name__ == "__main__":
     logging.basicConfig(
