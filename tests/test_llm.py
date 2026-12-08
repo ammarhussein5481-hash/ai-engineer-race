@@ -1,9 +1,31 @@
+import json
 from collections.abc import Callable
 
 import anthropic
 import httpx2
+from anthropic.types import MessageParam
 
+from llm.chat import reply
 from llm.first_call import ask, text_of
+
+bodies: list[dict[str, object]] = []
+
+
+def recording_api(request: httpx2.Request) -> httpx2.Response:
+    bodies.append(json.loads(request.content))
+    return httpx2.Response(200, json=REPLY)
+
+
+def test_reply_sends_the_whole_conversation() -> None:
+    bodies.clear()
+    conversation: list[MessageParam] = [
+        {"role": "user", "content": "My name is Ammar."},
+        {"role": "assistant", "content": "Hello Ammar."},
+        {"role": "user", "content": "What is my name?"},
+    ]
+    reply(client_for(recording_api), conversation)
+    assert bodies[0]["messages"] == conversation
+
 
 Handler = Callable[[httpx2.Request], httpx2.Response]
 
