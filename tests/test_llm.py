@@ -6,6 +6,7 @@ import httpx2
 from anthropic.types import MessageParam
 
 from llm.chat import reply
+from llm.control import ask_with
 from llm.first_call import ask, text_of
 
 bodies: list[dict[str, object]] = []
@@ -54,3 +55,12 @@ def test_ask_returns_the_text() -> None:
     message = ask(client_for(fake_api), "Any question")
     assert text_of(message) == "Start easy."
     assert message.usage.output_tokens == 4
+
+def cut_off_api(request: httpx2.Request) -> httpx2.Response:
+    return httpx2.Response(200, json={**REPLY, "stop_reason": "max_tokens"})
+
+
+def test_stop_reason_shows_a_cut_off_reply() -> None:
+    client = client_for(cut_off_api)
+    message = ask_with(client, "Be brief.", "Any question", max_tokens=40)
+    assert message.stop_reason == "max_tokens"
