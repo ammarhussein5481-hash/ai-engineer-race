@@ -56,6 +56,7 @@ def test_ask_returns_the_text() -> None:
     assert text_of(message) == "Start easy."
     assert message.usage.output_tokens == 4
 
+
 def cut_off_api(request: httpx2.Request) -> httpx2.Response:
     return httpx2.Response(200, json={**REPLY, "stop_reason": "max_tokens"})
 

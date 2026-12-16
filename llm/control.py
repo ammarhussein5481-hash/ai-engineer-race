@@ -8,8 +8,13 @@ QUESTION = "How should I train for my first 100 km ride?"
 STYLES = {
     "coach": "You are a friendly cycling coach. Answer in two short sentences.",
     "table": "Answer with three lines only. Each line: week number, then one action.",
-    "Arabic": "You are a friendly cycling coach. Answer in two short sentences.in Arabic."
+    "arabic": "You are a friendly cycling coach. Answer in Arabic, in two short sentences.",
 }
+CLASSIFY = (
+    "Classify the ride the user describes. "
+    "Reply with exactly one lowercase word: easy, steady, or hard. "
+    "No punctuation and no other words."
+)
 
 
 def ask_with(
@@ -35,6 +40,18 @@ def main() -> None:
     short = ask_with(client, STYLES["coach"], long_question, max_tokens=40)
     print(f"--- cut off (stop reason: {short.stop_reason})")
     print(text_of(short) or "(no text arrived before the limit)")
+
+    ride_question = (
+        "My max heart rate is 190 bpm. "
+        "I rode 100 km at an average of 160 bpm. How hard was it?"
+    )
+    ride_message = ask_with(client, CLASSIFY, ride_question, max_tokens=1000)
+    label = text_of(ride_message).strip().lower()
+    print(f"--- ride label (stop reason: {ride_message.stop_reason})")
+    if label in {"easy", "steady", "hard"}:
+        print(label)
+    else:
+        print(f"Unexpected answer: {label!r}")
 
 
 if __name__ == "__main__":
