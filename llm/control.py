@@ -8,6 +8,7 @@ QUESTION = "How should I train for my first 100 km ride?"
 STYLES = {
     "coach": "You are a friendly cycling coach. Answer in two short sentences.",
     "table": "Answer with three lines only. Each line: week number, then one action.",
+    "Arabic": "You are a friendly cycling coach. Answer in two short sentences.in Arabic."
 }
 
 
