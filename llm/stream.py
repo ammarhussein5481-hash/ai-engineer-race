@@ -12,9 +12,12 @@ def stream_answer(client: anthropic.Anthropic, question: str) -> Message:
         system=SYSTEM,
         messages=[{"role": "user", "content": question}],
     ) as stream:
+        counter = 0
         for text in stream.text_stream:
             print(text, end="", flush=True)
+            counter += 1
         print()
+        print(f"Received {counter} chunks of text.")
         return stream.get_final_message()
 
 
