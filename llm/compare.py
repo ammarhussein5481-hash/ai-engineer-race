@@ -17,6 +17,10 @@ def cost(model: str, input_tokens: int, output_tokens: int) -> float:
     return (input_tokens * price_in + output_tokens * price_out) / 1_000_000
 
 
+def cheapest(input_tokens: int, output_tokens: int) -> str:
+    return min(PRICES, key=lambda model: cost(model, input_tokens, output_tokens))
+
+
 def main() -> None:
     load_dotenv()
     client = anthropic.Anthropic()

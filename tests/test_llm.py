@@ -3,9 +3,11 @@ from collections.abc import Callable
 
 import anthropic
 import httpx2
+import pytest
 from anthropic.types import MessageParam
 
 from llm.chat import reply
+from llm.compare import cheapest, cost
 from llm.control import ask_with
 from llm.first_call import ask, text_of
 
@@ -65,3 +67,11 @@ def test_stop_reason_shows_a_cut_off_reply() -> None:
     client = client_for(cut_off_api)
     message = ask_with(client, "Be brief.", "Any question", max_tokens=40)
     assert message.stop_reason == "max_tokens"
+
+
+def test_cost_of_a_million_tokens_each_way() -> None:
+    assert cost("claude-haiku-5-5", 1_000_000, 1_000_000) == pytest.approx(0.60)
+
+
+def test_cheapest_model() -> None:
+    assert cheapest(1000, 1000) == "claude-haiku-5-5"
