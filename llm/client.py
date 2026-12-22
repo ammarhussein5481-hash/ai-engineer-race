@@ -1,7 +1,7 @@
 import anthropic
 from pydantic import BaseModel
 
-from llm.compare import cost
+from llm.pricing import cost
 
 
 class Reply(BaseModel):
@@ -31,5 +31,5 @@ def complete(
         stop_reason=message.stop_reason,
         input_tokens=message.usage.input_tokens,
         output_tokens=message.usage.output_tokens,
-        cost=cost(model, message.usage.input_tokens, message.usage.output_tokens)
+        cost=cost(model, message.usage.input_tokens, message.usage.output_tokens),
     )
