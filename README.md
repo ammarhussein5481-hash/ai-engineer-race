@@ -45,3 +45,28 @@ Example output of `report`:
 Total distance: 505.6 km
 Average speed: 24.8 km/h
 ```
+## LLM client
+```
+import anthropic
+from dotenv import load_dotenv
+from llm.client import complete
+load_dotenv()
+reply = complete(anthropic.Anthropic(), "claude-haiku-5-5", "Answer in one sentence.", "Why do cyclists draft?")
+print(reply.text)
+print(reply.input_tokens, reply.output_tokens, reply.stop_reason)
+```
+Example output of
+```
+Python 3.12.12 (main, Feb  3 2026, 22:51:04) [Clang 21.1.4 ] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import anthropic
+>>> from dotenv import load_dotenv
+>>> from llm.client import complete
+>>> load_dotenv()
+True
+>>> reply = complete(anthropic.Anthropic(), "claude-haiku-5-5", "Answer in one sentence.", "Why do cyclists draft?")
+>>> print(reply.text)
+Cyclists draft to reduce air resistance, which is the largest force they fight at speed: riding closely behind another rider lets them sit in the low-pressure wake, using noticeably less energy to hold the same speed.
+>>> print(reply.input_tokens, reply.output_tokens, reply.stop_reason)
+28 71 end_turn
+```
